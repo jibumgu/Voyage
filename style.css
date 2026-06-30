@@ -1,0 +1,132 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  background: radial-gradient(ellipse at 50% 38%, #33231d 0%, #1d1310 55%, #0a0605 100%);
+  cursor: crosshair;
+}
+canvas {
+  display: block;
+  touch-action: none;
+}
+
+/* ── 제목 블록 ───────────────────────────────────────────── */
+#title {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + clamp(20px, 5vw, 44px));
+  left: calc(env(safe-area-inset-left, 0px) + clamp(18px, 5vw, 48px));
+  max-width: min(78vw, 360px);
+  pointer-events: none;
+  z-index: 10;
+  animation: fadeIn 2s ease both;
+}
+
+#title .label {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 9px;
+  font-weight: 300;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(206, 168, 134, 0.4);
+  margin-bottom: 10px;
+}
+
+#title h1 {
+  margin: 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(28px, 5vw, 38px);
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: 0.18em;
+  color: rgba(255, 240, 220, 0.88);
+  text-shadow:
+    0 0 8px  rgba(236, 184, 128, 0.5),
+    0 0 24px rgba(236, 184, 128, 0.25),
+    0 0 60px rgba(200, 140, 80, 0.15);
+  line-height: 1;
+}
+
+#title .rule {
+  display: block;
+  width: 48px;
+  height: 1px;
+  margin: 14px 0;
+  background: linear-gradient(to right, rgba(206, 168, 134, 0.5), transparent);
+}
+
+#title .subtitle {
+  font-family: 'Noto Serif KR', Georgia, serif;
+  font-size: 11px;
+  font-weight: 200;
+  letter-spacing: 0.12em;
+  color: rgba(206, 168, 134, 0.45);
+  line-height: 1.9;
+}
+
+/* ── 하단 힌트 ───────────────────────────────────────────── */
+#hint {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(24px, 6vw, 36px));
+  transform: translateX(-50%);
+  max-width: 88vw;
+  text-align: center;
+  color: rgba(245, 228, 208, 0.4);
+  font-family: 'Noto Serif KR', Georgia, serif;
+  font-size: clamp(11px, 3vw, 13px);
+  font-weight: 200;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+  transition: opacity 2.5s ease;
+  white-space: nowrap;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── 시간대 전환: 제목과 같은 모서리 줄에 두어 하단 힌트와 겹치지 않게 한다 ── */
+#theme-switch {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + clamp(22px, 5vw, 46px));
+  right: calc(env(safe-area-inset-right, 0px) + clamp(18px, 5vw, 48px));
+  display: flex;
+  gap: clamp(14px, 3vw, 18px);
+  z-index: 10;
+}
+#theme-switch button {
+  background: rgba(255, 240, 220, 0.04);
+  border: 1px solid rgba(206, 168, 134, 0.28);
+  border-radius: 999px;
+  padding: 7px 16px;
+  font-family: 'Noto Serif KR', Georgia, serif;
+  font-size: clamp(12px, 3vw, 13px);
+  font-weight: 200;
+  letter-spacing: 0.15em;
+  color: rgba(245, 228, 208, 0.45);
+  cursor: pointer;
+  transition: color 0.4s ease, background 0.4s ease, border-color 0.4s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+#theme-switch button.active {
+  background: rgba(236, 184, 128, 0.16);
+  border-color: rgba(236, 184, 128, 0.6);
+  color: rgba(255, 240, 220, 0.95);
+}
+#theme-switch button:hover {
+  border-color: rgba(206, 168, 134, 0.55);
+  color: rgba(245, 228, 208, 0.8);
+}
+
+/* ── 좁은 화면: 제목 폭을 줄여 가독성 확보 ───────────────── */
+@media (max-width: 420px) {
+  #title { max-width: 70vw; }
+  #title .subtitle { font-size: 10px; line-height: 1.8; }
+}
